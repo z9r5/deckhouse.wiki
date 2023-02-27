@@ -1,11 +1,10 @@
 ## Creating a PR
 
-### Formatting the 'Changelog entries' section of a PR 
+## Formatting the 'Changelog entries' section of a PR 
 
 The "changes" block of a PR contains a list of YAML documents. It describes a changelog entry that is
 automatically collected in a release changelog PR. It helps to track changes, write release
 messages, and ship the changes list to clusters!
-
 
 An example of the "changes" block:
 
@@ -33,14 +32,14 @@ impact_level: low
 ```
 ````
 
-
-#### The `section` field
+### The `section` field
 
 **Required.**
 
 <details>
-<summary>Find affected sections in project (except additionally specified)</summary>
+<summary>How to find affected sections in project (except additionally specified)...</summary>
 
+Run the following command:
 ```shell
 gh pr diff $PULL_REQUEST_NUMBER |
   egrep "([+]{3}|[-]{3}) [ab]/" |
@@ -56,29 +55,28 @@ gh pr diff $PULL_REQUEST_NUMBER |
 
 </details>
 
-Section values are validated. Allowed valus are limited to those which are specified in the
-[changelog
-action](https://github.com/deckhouse/deckhouse/blob/main/.github/actions/milestone-changelog/action.yml#L39-L42).
-Explicitly we allow section to be a module name, or the name of another project part, or some
+The section field values are validated. Allowed values are limited to those, which are specified in the
+[changelog action](https://github.com/deckhouse/deckhouse/blob/main/.github/actions/milestone-changelog/action.yml#L39-L42).
+Explicitly we allow the section field to be a module name, or the name of another project part, or some
 additional values.
 
-For a module, section must be a module name in kebab-case withoud the number from the directory
-name. Valid module names are picked from `modules` directory, as well as `ee/modules` and
-`ee/fe/modules`, whereas the root directory "ee" or "ee/fe" doesn't matter.  When multiple modules
+For a module, the section field must be a module name in kebab-case without the number from the directory
+name. Valid module names are picked from the `modules` directory, as well as the `ee/modules` and
+the `ee/fe/modules`, whereas the root directory "ee" or "ee/fe" doesn't matter. When multiple modules
 affected, there should be multiple changes blocks. Examples: "cloud-provider-aws", "node-manager".
 
-Changes affecting other components should use values equal to corresponding directory names from
-project root, e.g. "dhctl", "candi", "deckhouse-controller".
+Changes affecting other components should use values equal to corresponding directory names from the
+project root, e.g., "dhctl", "candi", "deckhouse-controller".
 
 Additionally, valid sections include the changes of meta things, e.g. "ci".
 
-Allowed sections can have forced impact level. For this, the sectin can be included twice in the
+Allowed sections can have forced impact level. For this, the section can be included twice in the
 list. Only the most detailed section definition will be accounted. E.g. for "tools" and "docs" we
 overwrite definitions and force low impact level. Forced impact level cannot be overwritten by the
 changes block in a PR. It also means, that impact level in the block can be omitted for such
 sections.
 
-#### The `type` field
+### The `type` field
 
 **Required.**
 
@@ -87,22 +85,21 @@ sections.
 `fix` means user-facing problem is fixed.
 
 `chore` means housekeeping, regardless accidental fixes or features, as it is defined by the initial
-goal. The change won't (or assumably won't) affect users, like doc change, version bump, typo fix,
-refactoring, tech dept payment, etc.
+goal. The change won't (or assumably won't) affect users, like documentation change, version bump, typo fix,
+refactoring, etc.
 
-
-#### The `summary` field
+### The `summary` field
 
 **Required.**
 
-The changelog entry. Single sentence that outlines the change. Better not to use line breaks here.
+The changelog entry content. Single sentence that outlines the change. It is better not to use line breaks here, and please don't forget a period at the end.
 
 Examples:
 
--  "Fixed exaggerated values of resource recommendations"
--  "Added support for Digital Ocean cloud provider"
+- "Fixed exaggerated values of resource recommendations."
+- "Added support for Digital Ocean cloud provider."
 
-#### The `impact` field
+### The `impact` field
 
 Required if `impact_level` is "high", optional otherwise.
 
@@ -112,25 +109,24 @@ uselful note, depending on the impact level.
 
 Examples assuming impact level is high:
 
-- "Ingress controller will restart" (assuming impact level is high)
-- "Expect slow downtime due to kube-apiserver restarts" (assuming impact level is high)
+- "Ingress controller will restart." (assuming impact level is high)
+- "Expect slow downtime due to `kube-apiserver` restarts," (assuming impact level is high)
 
 Example of a friendly hint for a reader:
 
-- "Update windows are limited to the range of a single day"
+- "Update windows are limited to the range of a single day."
 
-#### The `impact_level` field
+### The `impact_level` field
 
 Optional.
 
 Can be set to "low" or "high".
 
-- `high` means the impact will be copied "Release digest" section; hence the impact field is
-  required
-- `low` will be omitted in CHANGELOG/CHANGELOG-vX.Y.Z in the changelog PR; hence omitted in the
-  cluster release CR); it is usually not interesting change for user
--  unset value just does not imply adding the impact to Release digest section or omitting the
-   change in YAML
+- `high` — the impact field content will be copied to a "Know before update" section of a release; hence the impact field is
+  required.
+- `low` — no fields will be copied to the `CHANGELOG/CHANGELOG-vX.Y.Z.yml` file and the `CHANGELOG/CHANGELOG-vX.Y.md` file; hence omitted in the
+  cluster release CR; it is usually not interesting change for user.
+- An unset value just does not imply adding the impact to the "Know before update" section or omitting the change in YAML.
 
 ## Backporting a PR
 Most of the time PRs are based on the `main` branch. Some PRs fix important things and should be backported (or cherry-picked in git terms). We've agreed to keep previous releases in `release-1.X` branches and use "Squash and merge" to have one commit per PR.
