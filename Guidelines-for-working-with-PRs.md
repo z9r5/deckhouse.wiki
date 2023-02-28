@@ -1,4 +1,22 @@
-## Creating a PR
+## Creating and authoring a PR
+
+The PR description contains a template consisting of several sections. Please fill them out following the prompts. Try to describe the changes exhaustively. Don't forget to mention relevant issues. 
+
+Read the documentation on [how to fill out the *Changelog entries* section](#formatting-the-changelog-entries-section-of-a-pr).
+
+> You don't need to worry about labels and other things if you are an outside collaborator. Code owners or other developers will pay attention to your PR and assign required labels, milestones, etc. 
+
+Add labels to PR: 
+- Add relevant `area/*` labels.
+- Add the `status/backport` label if your changes have to be backported to active releases and choose a milestone (if you know). Read more about [backporting a PR](#backporting-a-pr).
+- Add `skip/*` labels only if necessary. E.g., add the `skip/e2e` label if the PR changes were checked manually in a cluster and there is no need to run e2e tests. Read more about [testing PR](#testing a PR).
+
+Assign the PR to yourself and assign relevant reviewers.
+
+After getting feedback from reviewers:
+- Make changes according to the suggestions and comments.
+- **Do not** resolve suggestions and comments as it is the responsibility of the author of the comment/suggestion.
+- Rebase the branch of the PR only if it is essential. Otherwise, reviewers' comments and suggestions will lose links to the commits. 
 
 ## Formatting the 'Changelog entries' section of a PR 
 
@@ -149,4 +167,11 @@ Backport action logic:
 
 ## Reviewing a PR
 
+Use suggestions in the GitHub UI.
+
 ## Merging a PR
+
+Check or set the PR labels: 
+- Relevant `area/*` label or labels.
+- Add the `status/backport` label if your changes have to be backported to active releases and choose a milestone. Read more about [backporting a PR](#backporting-a-pr).
+- Set the `status/doc-review` label if there are unreviewed documentation changes. Documentation changes in the PRs having the label `status/doc-review` will be reviewed later. 
