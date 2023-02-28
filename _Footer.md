@@ -1,1 +1,2 @@
-# [Deckhouse Documentation](https://deckhouse.io)
+- [Documentation](https://deckhouse.io/documentation/v1/deckhouse-overview.html)
+- [Community](https://deckhouse.io/community/about.html)
