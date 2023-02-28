@@ -15,16 +15,16 @@ Assign the PR to yourself and assign relevant reviewers.
 
 After getting feedback from reviewers:
 - Make changes according to the suggestions and comments.
-- **Do not** resolve suggestions and comments as it is the responsibility of the author of the comment/suggestion.
+- **Do not** resolve suggestions and comments, as it is the responsibility of the author of the comment/suggestion.
 - Rebase the branch of the PR only if it is essential. Otherwise, reviewers' comments and suggestions will lose links to the commits. 
 
-## Formatting the 'Changelog entries' section of a PR 
+## Formatting the Changelog entries section of a PR 
 
-The "changes" block of a PR contains a list of YAML documents. It describes a changelog entry that is
+The `changes` block of a PR contains a list of YAML documents. It describes a changelog entry that is
 automatically collected in a release changelog PR. It helps to track changes, write release
 messages, and ship the changes list to clusters!
 
-An example of the "changes" block:
+An example of the _changes_ block:
 
 ````
 ```changes
@@ -80,18 +80,18 @@ additional values.
 
 For a module, the section field must be a module name in kebab-case without the number from the directory
 name. Valid module names are picked from the `modules` directory, as well as the `ee/modules` and
-the `ee/fe/modules`, whereas the root directory "ee" or "ee/fe" doesn't matter. When multiple modules
-affected, there should be multiple changes blocks. Examples: "cloud-provider-aws", "node-manager".
+the `ee/fe/modules`, whereas the root directory `ee` or `ee/fe` doesn't matter. When multiple modules
+affected, there should be multiple changes blocks. Examples: `cloud-provider-aws`, `node-manager`.
 
 Changes affecting other components should use values equal to corresponding directory names from the
-project root, e.g., "dhctl", "candi", "deckhouse-controller".
+project root, e.g., `dhctl`, `candi`, `deckhouse-controller`.
 
-Additionally, valid sections include the changes of meta things, e.g. "ci".
+Additionally, valid sections include the changes of meta things, e.g. `ci`.
 
 Allowed sections can have forced impact level. For this, the section can be included twice in the
-list. Only the most detailed section definition will be accounted. E.g. for "tools" and "docs" we
-overwrite definitions and force low impact level. Forced impact level cannot be overwritten by the
-changes block in a PR. It also means, that impact level in the block can be omitted for such
+list. Only the most detailed section definition will be accounted. E.g. for `tools` and `docs` we
+overwrite definitions and force low `impact_level`. Forced `impact_level` cannot be overwritten by the
+changes block in a PR. It also means, that `impact_level` in the block can be omitted for such
 sections.
 
 ### The `type` field
@@ -119,16 +119,16 @@ Examples:
 
 ### The `impact` field
 
-Required if `impact_level` is "high", optional otherwise.
+Required if `impact_level` is `high`, optional otherwise.
 
 Contains any notable detail about the influence, e.g. expected restarts, downtime, config changes,
 migrations, etc. It's fine to contain multiple lines of text here. Also, it can contain just a
-uselful note, depending on the impact level.
+uselful note, depending on the `impact_level`.
 
-Examples assuming impact level is high:
+Examples assuming `impact_level` is `high`:
 
-- "Ingress controller will restart." (assuming impact level is high)
-- "Expect slow downtime due to `kube-apiserver` restarts," (assuming impact level is high)
+- "Ingress controller will restart." (assuming `impact_level` is `high`)
+- "Expect slow downtime due to `kube-apiserver` restarts," (assuming `impact_level` is `high`)
 
 Example of a friendly hint for a reader:
 
@@ -138,16 +138,16 @@ Example of a friendly hint for a reader:
 
 Optional.
 
-Can be set to "low" or "high".
+Can be set to `low` or `high`.
 
-- `high` — the impact field content will be copied to a "Know before update" section of a release; hence the impact field is
+- `high` — the impact field content will be copied to a _Know before update_ section of a release; hence the impact field is
   required.
 - `low` — no fields will be copied to the `CHANGELOG/CHANGELOG-vX.Y.Z.yml` file and the `CHANGELOG/CHANGELOG-vX.Y.md` file; hence omitted in the
   cluster release CR; it is usually not interesting change for user.
-- An unset value just does not imply adding the impact to the "Know before update" section or omitting the change in YAML.
+- An unset value just does not imply adding the impact to the _Know before update_ section or omitting the change in YAML.
 
 ## Backporting a PR
-Most of the time PRs are based on the `main` branch. Some PRs fix important things and should be backported (or cherry-picked in git terms). We've agreed to keep previous releases in `release-1.X` branches and use "Squash and merge" to have one commit per PR.
+Most of the time PRs are based on the `main` branch. Some PRs fix important things and should be backported (or cherry-picked in git terms). We've agreed to keep previous releases in `release-1.X` branches and use _Squash and merge_ to have one commit per PR.
 
 There are 3 ways to backport a PR without running git in command line:
 1. **Opened** PR. Set milestone `v1.X.Y` and the label `status/backport`. This PR will be backported to the `release-1.X` branch automatically after merging.
