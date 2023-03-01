@@ -103,3 +103,4 @@ docker exec -ti deckhouse-testing bash
     3. Fill in all the fields as follows:
 
        ![Fill in all the fields](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/07-setup-debug-configuration.jpg)
+   

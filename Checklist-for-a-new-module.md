@@ -1,7 +1,7 @@
 ### Bundle
 
 Bundle is the Deckhouse delivery edition. Possible values:
-* `Default` — includes the recommended set of modules required for proper cluster operation: monitoring, authorization control, networking, and other needs. The current list can be found [here](/deckhouse/blob/main/modules/values-default.yaml).
+* `Default` — includes the recommended set of modules required for proper cluster operation: monitoring, authorization control, networking, and other needs. The current list can be found [here](https://github.com/deckhouse/deckhouse/tree/main/modules/values-default.yaml).
 * `Minimal` — the minimum viable set of modules (only the `20-deckhouse` module is included).
 * `Managed` — a set of modules adapted for managed solutions of cloud providers. A list of supported providers:
   * Google Kubernetes Engine (GKE)
@@ -61,7 +61,7 @@ Otherwise:
 spec:
 ```
 
-For more information about what classes Deckhouse uses, see the description of the [priority-class module](/modules/001-priority-class/).
+For more information about what classes Deckhouse uses, see the description of the [priority-class module](https://deckhouse.io/documentation/v1/modules/001-priority-class/).
 
 #### Node Selector
 
@@ -333,7 +333,7 @@ Deckhouse support validation for values passed using the Deckhouse ConfigMap and
 The OpenAPI value validation scheme is needed:
 * To make sure that the user has entered valid values into the Deckhouse ConfigMap, and to let the user know if the values entered are invalid.
 * To ensure that all the necessary parameters (in the correct format) are passed for rendering the module's helm templates. It ensures the expected behavior within the cluster and that only the planned objects will end up in the cluster.
-* To generate the [documentation](#documentation) for the module parameters on the site.
+* To generate the [documentation](https://github.com/deckhouse/deckhouse/wiki/Documentation-development#openapi-specification) for the module parameters on the site.
 
 The OpenAPI validating schemes are stored in the `$GLOBAL_HOOKS_DIR/openapi` directory for global values, and in the `$MODULES_DIR/<module-name>/openapi` for modules.
 
@@ -424,7 +424,7 @@ The module must contain a dedicated hook called `ensure_crds.go` with the follow
 
 ```go
 /*
-Copyright 2021 Flant JSC
+Copyright 2023 Flant JSC
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.

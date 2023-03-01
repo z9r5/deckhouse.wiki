@@ -1,5 +1,7 @@
 ## Releases and versions
 
+> Use the [flow.deckhouse.io](https://flow.deckhouse.io) to get the status of the release channels.
+
 - `Release`, `version` (noun) — a logically complete and announced program that is somewhat different from its previous (or later) [forms](#versioning). A [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). As a noun, both of these terms can be used interchangeably.
 - The code within some branch that is not a part of a release is considered a dev version.
 - Release (verb) — the process of creating, announcing, and releasing a new form (version) of the program.
@@ -8,6 +10,7 @@
 - We use the versioning scheme similar to the [semver](https://semver.org/) one.
 - Patch release changing — the process of changing version on a release channel when increments only patch version number.
 - Release changing — the process of changing version on a release channel when increments minor version number.
+
 
 ## The process of releasing new versions and changing versions in the release channels
 

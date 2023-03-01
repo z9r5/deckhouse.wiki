@@ -29,4 +29,4 @@ A list of `x-doc-` parameters:
 
 ## Running a site with the documentation locally
 
-See instructions [here](../../../site/LOCAL_DEV.md).
+Read [the instruction](https://github.com/deckhouse/deckhouse/blob/main/docs/site/LOCAL_DEV.md)...

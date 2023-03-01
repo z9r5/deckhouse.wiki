@@ -129,3 +129,32 @@ Currently, al Deckhouse logs are displayed in the JSON format. Use `jq` to conve
 * It is best to start the debugging session by setting `set +e` so that the webhook does not exit at the first error.
 * Use the if expression for the `debug::breakpoint` if you need to debug a specific situation.
 * For local development, it is recommended to use the  `0.0.0.0` address and `4284` port. In this case, you can telnet directly on the local machine and do not need to exec to the container.
+
+## How to reset Deckhouse to use the deckhouse ConfigMap
+
+On updating to Deckhouse 1.41 migration to ModuleConfig resources may fail. To run this process again, you need to reset Deckhouse to use `cm/deckhouse`.
+
+### Script
+
+```
+# 1. Scale Deployment/deckhouse replicas to 0.
+kubectl -n d8-system scale deploy/deckhouse --replicas=0
+
+# 2. Edit Deployment/deckhouse, set env ADDON_OPERATOR_CONFIG_MAP to "deckhouse".
+kubectl -n d8-system set env deploy/deckhouse ADDON_OPERATOR_CONFIGMAP_NAME=deckhouse
+
+# 3. Disable validating webhook to allow removing created resources.
+kubectl delete validatingwebhookconfiguration/deckhouse-config-webhook
+
+# 4. Remove generated ConfigMap.
+kubectl -n d8-system delete cm deckhouse-generated-config-do-not-edit
+
+# 5. Remove all ModuleConfig resources.
+kubectl delete moduleconfigs
+
+# 6. (Optional) Change image name to run another release or PR.
+kubectl -n d8-system set image deploy/deckhouse deckhouse=dev-registry.deckhouse.io/sys/deckhouse-oss:prXXXX
+
+# 7. Scale Deployment/deckhouse replicas to 1 to run migration again.
+kubectl -n d8-system scale deploy/deckhouse --replicas=1
+```

@@ -8,7 +8,7 @@ Bashible supports installing software from registry images, but we need to prepa
 ### Example
 
 We need to install jq binary to nodes.
-[How to build jq.](https://github.com/deckhouse/modules/007-registrypackages/jq)
+[How to build jq.](https://github.com/deckhouse/deckhouse/tree/main/modules/007-registrypackages/images/jq)
 
 To install this image in bashible script we must use special helper function:
 
