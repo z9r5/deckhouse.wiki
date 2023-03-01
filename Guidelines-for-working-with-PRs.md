@@ -169,9 +169,21 @@ Backport action logic:
 
 Use suggestions in the GitHub UI.
 
+Resolve your suggestion(s) if you are satisfied with the solution.
+
+Approve the PR if you have no more comments. 
+
 ## Merging a PR
 
 Check or set the PR labels: 
 - Relevant `area/*` label or labels.
 - Add the `status/backport` label if your changes have to be backported to active releases and choose a milestone. Read more about [backporting a PR](#backporting-a-pr).
-- Set the `status/doc-review` label if there are unreviewed documentation changes. Documentation changes in the PRs having the label `status/doc-review` will be reviewed later. 
+- Set the `status/doc-review` label if there are unreviewed documentation changes. Documentation changes in the PRs having the label `status/doc-review` will be reviewed later.
+
+Check the formatting of the PR and especially the changes section.
+
+Check that all the PR checks are passed:
+- Check if the relevant e2e tests are passed. Or, if the changes were manually tested, check if the 'Changes were tested in the Kubernetes cluster manually' checkmark is set and the `skip/e2e` label is set.
+- Check if the DCO test is passed. 
+- Set the `status/doc-review` label if there are unreviewed documentation changes, which don't block the PR. Documentation changes in the PRs having the label `status/doc-review` will be reviewed later.
+
