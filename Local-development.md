@@ -51,7 +51,7 @@ docker exec -ti deckhouse-testing bash
 
 1. Select the Run/Debug Configuration in the upper-right corner of the screen:
 
-   ![Select the Run/Debug Configuration](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/00-select-configuration.jpg)
+   ![Select the Run/Debug Configuration](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/00-select-configuration.jpg)
 2. Select the file (or directory) to run the tests for (either in Project or by focusing on the open file).
 3. Run the tests by pressing `Ctrl-R`.
 
@@ -81,25 +81,25 @@ docker exec -ti deckhouse-testing bash
 
 1. Add two External Tools:
    1. Open the External Tools section on the project's Preferences and click "+":
-      ![Open the External Tools](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/01-external-tools.jpg)
+      ![Open the External Tools](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/01-external-tools.jpg)
    2. Enter the following parameters and create an External Tool for running the tests:
-      ![Create an External Tool for running the tests](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/02-external-tool-for-running-tests.jpg)
+      ![Create an External Tool for running the tests](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/02-external-tool-for-running-tests.jpg)
    3. Similarly, create a second External Tool for debugging tests:
-      ![Create a second External Tool for debugging tests](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/03-external-tool-for-debugging-tests.jpg)
+      ![Create a second External Tool for debugging tests](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/03-external-tool-for-debugging-tests.jpg)
       **Caution!** The `--debug` argument is added and all the checkboxes are unchecked.
 2. Add the Run/Debug Configuration for **running tests**:
     1. In the top menu, open Run -> Edit Configurations;
     2. Add the shell-based configuration:
 
-       ![Add the shell-based configuration](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/04-create-run-configuration.jpg)
+       ![Add the shell-based configuration](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/04-create-run-configuration.jpg)
     3. Fill in all the fields as follows:
 
-       ![Fill in all the fields](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/05-setup-run-configuration.jpg)
+       ![Fill in all the fields](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/05-setup-run-configuration.jpg)
 3. Add the Run/Debug Configuration for **debugging tests**:
     1. In the top menu, open Run -> Edit Configurations;
     2. Add the Go Remote-based configuration:
 
-       ![Add the Go Remote-based configuration](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/06-create-debug-configuration.jpg)
+       ![Add the Go Remote-based configuration](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/06-create-debug-configuration.jpg)
     3. Fill in all the fields as follows:
 
-       ![Fill in all the fields](https://github.com/deckhouse/deckhouse/tree/main/docs/documentation/pages/internal/images/running-tests-from-golang/07-setup-debug-configuration.jpg)
+       ![Fill in all the fields](https://github.com/deckhouse/deckhouse/raw/main/docs/documentation/pages/internal/images/running-tests-from-golang/07-setup-debug-configuration.jpg)
