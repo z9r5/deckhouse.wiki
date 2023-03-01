@@ -55,9 +55,9 @@ docker exec -ti deckhouse-testing bash
 2. Select the file (or directory) to run the tests for (either in Project or by focusing on the open file).
 3. Run the tests by pressing `Ctrl-R`.
 
-> **Caution!**
-> 1. Note that the first run takes some time.
-> 2. The stop button works as intended – click it if you need to stop the test (it does not work during debugging).
+   > **Caution!**
+   > 1. Note that the first run takes some time.
+   > 2. The stop button works as intended – click it if you need to stop the test (it does not work during debugging).
 
 ### Debugging tests with GoLand
 
@@ -66,13 +66,13 @@ docker exec -ti deckhouse-testing bash
 3. Make sure that the file to run is in focus.
 4. Run debugging by pressing `Ctrl-D`.
 
-> **Caution!**
-> 1. Note that the first run takes some time.
-> 1. Currently, you cannot view stout during debugging due to Goland bugs. Use the following command:
->
->    ```bash
->    tail -f /tmp/deckhouse-testing-debug.log
->    ```
+   > **Caution!**
+   > 1. Note that the first run takes some time.
+   > 1. Currently, you cannot view stout during debugging due to Goland bugs. Use the following command:
+   >
+   >    ```bash
+   >    tail -f /tmp/deckhouse-testing-debug.log
+   >    ```
 
 1. In some cases, the Stop button does not stop the debugging process. Suppose you run some "heavy" task that takes a long time to complete and eats up CPU resources (e.g., all the tests). In this case, you need to exec to the deckhouse-testing container and kill the relevant processes.
 1. Suppose the hotkey stopped responding (and the Debug button in the Debug Tests configuration is gone) for some reason. In this case, you need to find the running testing/run script and kill it.
